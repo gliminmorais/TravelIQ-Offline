@@ -7,6 +7,7 @@ import { bookingSchema, type BookingInput } from '@/lib/validation';
 import { duplicateBookings, inr, D } from '@/lib/finance';
 import { extractPdf } from '@/lib/pdf/extract';
 import { customerDefaults } from '@/lib/pdf/parser';
+import { installedParserPacks } from '@/lib/pdf/parser-packs';
 import { PdfPreview } from './pdf-preview';
 const emptySegment: Segment = {
   airline: '',
@@ -83,7 +84,7 @@ export function BookingForm({
     setVerified(false);
     setWarnings([]);
     try {
-      const result = await extractPdf(file);
+      const result = await extractPdf(file, installedParserPacks());
       setFile(file);
       setVerified(false);
       setWarnings(result.warnings);

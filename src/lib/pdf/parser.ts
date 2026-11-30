@@ -1,6 +1,7 @@
 import type { Passenger, Segment } from '../model';
 import { day } from '../validation';
 import { agencyTableParser, flightCardParser, indigoItineraryParser } from './templates';
+import { parseWithPack, type ParserPack } from './parser-packs';
 export type Extraction = {
   pnr: string;
   customerPhone: string;
@@ -98,11 +99,13 @@ const parsers: TicketParser[] = [
   agencyTableParser,
   generic,
 ];
-export function parseTicket(text: string): Extraction {
+export function parseTicket(text: string, packs: ParserPack[] = [], packText = text): Extraction {
   if (text.length > 200000) throw Error('Too much text in this document');
   if (text.trim().length < 20)
     throw Error('No selectable ticket text found. Scanned PDFs are not supported.');
   const normalized = text.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008]/g, '');
+  const custom = packs.length ? parseWithPack(packText, packs) : undefined;
+  if (custom) return custom;
   const parser = parsers.find((p) => p.matches(normalized))!;
   return {
     ...parser.parse(normalized),

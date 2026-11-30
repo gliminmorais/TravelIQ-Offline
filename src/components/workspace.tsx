@@ -55,6 +55,7 @@ import { Card, Kpi, Badge, Modal, Field, Empty } from './ui';
 import { TrendChart } from './charts';
 import { Intelligence, Forecasting, Simulator } from './intelligence';
 import { ReportAppearance } from './report-appearance';
+import { ParserPackSettings } from './parser-pack-settings';
 const navigation = [
   { id: 'dashboard', label: 'Overview', icon: LayoutDashboard },
   { id: 'bookings', label: 'Bookings', icon: Ticket },
@@ -1287,6 +1288,7 @@ export function Workspace() {
                     </Card>
                   </div>
                   <ReportAppearance branding={branding} onSave={setBranding} />
+                  <ParserPackSettings />
                   <Card title="Booking backups" subtitle="Keep a spare copy on a separate drive">
                     <div className="setting-row">
                       <div>
